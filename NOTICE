@@ -1,0 +1,19 @@
+paper-cane is derived from VividPaper.
+
+VividPaper
+Copyright (c) 2026 张指导 (ManagerZhang10)
+https://github.com/ManagerZhang10/vividpaper
+Licensed under the MIT License. The copyright notice and permission notice
+are in LICENSE. That attribution stays in this repository. It is not drawn
+on each frame of a film.
+
+Paper figures in examples/ are copyright of the original papers' authors.
+They are kept here as private regression samples and are not covered by the
+MIT License.
+
+Standard-engine dependencies, installed only by `python3 scripts/standard.py install`
+into engine/node_modules/ (not committed):
+
+- HyperFrames, Apache-2.0
+- GSAP, Standard "no charge" license (not an OSI open-source license)
+- Noto Sans SC, OFL-1.1

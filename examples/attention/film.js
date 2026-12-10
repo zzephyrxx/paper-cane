@@ -1,0 +1,1 @@
+../../skill/references/example-attention.js
