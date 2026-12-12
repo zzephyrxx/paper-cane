@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Eraser, Grid2X2, PenTool, Pointer, RotateCcw, Sparkles, X } from "lucide-react";
+import { Eraser, Grid2X2, PenTool, Pointer, RotateCcw, X } from "lucide-react";
 import "../index.css";
 import { MorphPlayPauseIcon, MorphSoundIcon } from "../components/MorphIcons";
 import { StageCanvas } from "../engine/StageCanvas";
@@ -35,6 +35,23 @@ const StandaloneApp: React.FC = () => {
   const [themeOverride, setThemeOverride] = useState<ThemeId | null>(null);
   const [sfxOverride, setSfxOverride] = useState<boolean | null>(null);
   const [renderTime, setRenderTime] = useState(0);
+  const [uiLang, setUiLang] = useState<"zh" | "en">(() => {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "en" || q === "zh") return q;
+    return bundle?.film?.settings?.language === "en" ? "en" : "zh";
+  });
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.data && e.data.type === "paper-cane-lang" && (e.data.lang === "en" || e.data.lang === "zh")) {
+        setUiLang(e.data.lang);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  const isEn = uiLang === "en";
 
   // Lanshu-inspired live presentation tools: Overview (O), Laser (L), Draw (D)
   const [overviewOpen, setOverviewOpen] = useState(false);
@@ -181,16 +198,16 @@ const StandaloneApp: React.FC = () => {
             <button
               type="button"
               onClick={() => setOverviewOpen(true)}
-              title="缩略图总览 (O)"
+              title={isEn ? "Overview Grid (O)" : "缩略图总览 (O)"}
               className="btn-tactile px-2 py-1 rounded-lg text-xs font-medium text-[#575752] hover:text-[#141413] inline-flex items-center gap-1"
             >
               <Grid2X2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">总览</span>
+              <span className="hidden sm:inline">{isEn ? "Grid" : "总览"}</span>
             </button>
             <button
               type="button"
               onClick={() => setToolMode((m) => (m === "laser" ? "none" : "laser"))}
-              title="激光笔 (L)"
+              title={isEn ? "Laser Pointer (L)" : "激光笔 (L)"}
               className={`btn-tactile px-2 py-1 rounded-lg text-xs font-medium inline-flex items-center gap-1 ${
                 toolMode === "laser"
                   ? "bg-rose-600 text-white"
@@ -198,12 +215,12 @@ const StandaloneApp: React.FC = () => {
               }`}
             >
               <Pointer className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">激光笔</span>
+              <span className="hidden sm:inline">{isEn ? "Laser" : "激光笔"}</span>
             </button>
             <button
               type="button"
               onClick={() => setToolMode((m) => (m === "draw" ? "none" : "draw"))}
-              title="画笔批注 (D)，C 清空"
+              title={isEn ? "Draw Annotation (D), C to Clear" : "画笔批注 (D)，C 清空"}
               className={`btn-tactile px-2 py-1 rounded-lg text-xs font-medium inline-flex items-center gap-1 ${
                 toolMode === "draw"
                   ? "bg-[#1F4BF4] text-white"
@@ -211,13 +228,13 @@ const StandaloneApp: React.FC = () => {
               }`}
             >
               <PenTool className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">批注</span>
+              <span className="hidden sm:inline">{isEn ? "Draw" : "批注"}</span>
             </button>
             {currentStrokes.length > 0 && (
               <button
                 type="button"
                 onClick={() => setStrokesByScene((prev) => ({ ...prev, [activeSceneId]: [] }))}
-                title="清空本页批注 (C)"
+                title={isEn ? "Clear Annotations (C)" : "清空本页批注 (C)"}
                 className="btn-tactile px-2 py-1 rounded-lg text-xs text-rose-600 hover:bg-rose-50 inline-flex items-center gap-1"
               >
                 <Eraser className="w-3.5 h-3.5" />
@@ -372,32 +389,58 @@ const StandaloneApp: React.FC = () => {
             </div>
 
             <button
-              onClick={() => setSfxOverride(!(film.settings.sfxEnabled ?? true))}
-              title="动作音效开关"
-              className={`btn-tactile w-9 h-9 rounded-xl border flex items-center justify-center ${
-                (film.settings.sfxEnabled ?? true)
-                  ? "border-[#1F4BF4]/35 bg-[#EEF2FF] text-[#1F4BF4]"
-                  : "border-[#E6E6E1] text-[#8B8B84]"
+              onClick={() => player.setMuted(!player.muted)}
+              title={
+                player.muted
+                  ? isEn
+                    ? "Unmute Audio (M)"
+                    : "已静音，点击开启声音 (M)"
+                  : isEn
+                    ? "Mute Audio (M)"
+                    : "声音已开启，点击静音 (M)"
+              }
+              aria-label={player.muted ? (isEn ? "Unmute" : "开启声音") : isEn ? "Mute" : "静音"}
+              className={`btn-tactile w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
+                player.muted
+                  ? "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
+                  : "border-[#1F4BF4]/35 bg-[#EEF2FF] text-[#1F4BF4] hover:bg-[#E0E7FF]"
               }`}
             >
-              <Sparkles className="w-4 h-4" />
+              <MorphSoundIcon muted={player.muted} className="w-4 h-4" />
             </button>
 
-            {hasAudio && (
-              <button
-                onClick={() => player.setMuted(!player.muted)}
-                className="btn-tactile w-9 h-9 rounded-xl border border-[#E6E6E1] text-[#575752] flex items-center justify-center hover:bg-[#F7F7F5]"
-                aria-label="声音开关"
-              >
-                <MorphSoundIcon muted={player.muted} className="w-4 h-4" />
-              </button>
-            )}
+            <button
+              onClick={() => setSfxOverride(!(film.settings.sfxEnabled ?? true))}
+              title={
+                (film.settings.sfxEnabled ?? true)
+                  ? isEn
+                    ? "Motion SFX On (click to mute SFX)"
+                    : "动作音效已开启（点击关闭）"
+                  : isEn
+                    ? "Motion SFX Off (click to enable)"
+                    : "动作音效已关闭（点击开启）"
+              }
+              className={`btn-tactile h-9 px-2.5 rounded-xl border text-[11px] font-mono-num font-semibold tracking-tight flex items-center justify-center shrink-0 ${
+                (film.settings.sfxEnabled ?? true) && !player.muted
+                  ? "border-[#E6E6E1] bg-[#F7F7F5] text-[#141413]"
+                  : "border-[#E6E6E1] text-[#A1A19A] line-through"
+              }`}
+            >
+              SFX
+            </button>
           </div>
         </div>
 
         {/* Chapters Rail */}
         <aside className="bg-white border border-[#E6E6E1] rounded-2xl p-3 flex flex-col gap-1">
-          <div className="px-2 py-1.5 text-xs font-semibold text-[#8B8B84]">章节目录</div>
+          <div className="px-2 py-1.5 text-xs font-semibold text-[#8B8B84] flex items-center justify-between">
+            <span>{isEn ? "Chapters" : "章节目录"}</span>
+            {hasAudio && (
+              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#EEF2FF] text-[#1F4BF4]">
+                {isEn ? "Voice" : "有配音"}
+              </span>
+            )}
+          </div>
           {renderTimeline.scenes.map((cs, idx) => {
             const active = idx === activeSceneIdx;
             return (
@@ -435,7 +478,9 @@ const StandaloneApp: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-4 border-b border-[#E6E6E1] flex items-center justify-between">
-              <span className="text-sm font-semibold">全片缩略图总览（点击任意幕跳转）</span>
+              <span className="text-sm font-semibold">
+                {isEn ? "Scene Overview (click any scene to jump)" : "全片缩略图总览（点击任意幕跳转）"}
+              </span>
               <button
                 onClick={() => setOverviewOpen(false)}
                 className="w-8 h-8 rounded-lg hover:bg-[#F2F2EF] flex items-center justify-center"
@@ -480,7 +525,11 @@ const StandaloneApp: React.FC = () => {
 
       {/* Mandatory paper-cane footer attribution */}
       <footer className="border-t border-[#E6E6E1] py-4 px-6 text-center text-xs text-[#8B8B84]">
-        <span>空格 播放/暂停 · ←/→ 跳 5 秒 · 1/2/4 倍速 · O 总览 · L 激光笔 · D 批注 · M 静音</span>
+        <span>
+          {isEn
+            ? "Space Play/Pause · ←/→ ±5s · 1/2/4 Speed · O Grid · L Laser · D Draw · M Mute"
+            : "空格 播放/暂停 · ←/→ 跳 5 秒 · 1/2/4 倍速 · O 总览 · L 激光笔 · D 批注 · M 静音"}
+        </span>
         <span className="mx-3">·</span>
         <a
           href="https://github.com/zzephyrxx/paper-cane"

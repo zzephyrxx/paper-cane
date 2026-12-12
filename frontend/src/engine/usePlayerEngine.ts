@@ -37,27 +37,60 @@ export function usePlayerEngine({
     }
   }, [timeline]);
 
+  const getAudioEl = useCallback(() => {
+    if (!audioRef.current && typeof Audio !== "undefined") {
+      const el = new Audio();
+      el.preload = "auto";
+      audioRef.current = el;
+    }
+    return audioRef.current;
+  }, []);
+
   const stopAudio = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
-      audioRef.current.src = "";
-      audioRef.current = null;
+      audioRef.current.removeAttribute("src");
+      audioRef.current.load();
     }
     activeBeatAudioRef.current = null;
   }, []);
 
+  const unlockAudio = useCallback(() => {
+    sfxSynth.unlock();
+    const el = getAudioEl();
+    if (!el || !timeline || muted) return;
+    const ev = evaluateAtTime(timeline, timeRef.current);
+    if (!ev.activeAudio) return;
+    const url = resolveAudioUrl(ev.activeAudio.audioFile);
+    if (!url) return;
+    const key = `${ev.activeAudio.beatId}:${ev.activeAudio.audioFile}`;
+    if (activeBeatAudioRef.current !== key) {
+      el.src = url;
+      activeBeatAudioRef.current = key;
+    }
+    el.muted = false;
+    el.playbackRate = speed;
+    try {
+      el.currentTime = Math.max(0, ev.activeAudio.offsetSec);
+    } catch {
+      // ignore if metadata not yet loaded; syncAudioAt will align once loaded
+    }
+    el.play().catch(() => {});
+  }, [getAudioEl, timeline, muted, resolveAudioUrl, speed]);
+
   const syncAudioAt = useCallback(
     (t: number, playing: boolean, playbackRate: number, isMuted: boolean) => {
-      if (!timeline || !playing || isMuted) {
-        if (audioRef.current && !audioRef.current.paused) {
-          audioRef.current.pause();
+      const el = getAudioEl();
+      if (!timeline || !playing || isMuted || !el) {
+        if (el && !el.paused) {
+          el.pause();
         }
         return;
       }
       const ev = evaluateAtTime(timeline, t);
       if (!ev.activeAudio) {
-        if (audioRef.current && !audioRef.current.paused) {
-          audioRef.current.pause();
+        if (!el.paused) {
+          el.pause();
         }
         activeBeatAudioRef.current = null;
         return;
@@ -66,28 +99,41 @@ export function usePlayerEngine({
       if (!url) return;
 
       const key = `${ev.activeAudio.beatId}:${ev.activeAudio.audioFile}`;
-      if (activeBeatAudioRef.current !== key || !audioRef.current) {
-        stopAudio();
-        const el = new Audio(url);
+      el.muted = false;
+      if (activeBeatAudioRef.current !== key) {
+        el.pause();
+        el.src = url;
         el.playbackRate = playbackRate;
-        el.currentTime = Math.max(0, ev.activeAudio.offsetSec);
+        const targetOffset = Math.max(0, ev.activeAudio.offsetSec);
+        if (targetOffset > 0.05) {
+          el.onloadedmetadata = () => {
+            try {
+              el.currentTime = targetOffset;
+            } catch {}
+            el.onloadedmetadata = null;
+          };
+        } else {
+          el.onloadedmetadata = null;
+        }
         el.play().catch(() => {});
-        audioRef.current = el;
         activeBeatAudioRef.current = key;
       } else {
-        const el = audioRef.current;
         if (Math.abs(el.playbackRate - playbackRate) > 0.05) {
           el.playbackRate = playbackRate;
         }
         if (el.paused) {
-          el.currentTime = Math.max(0, ev.activeAudio.offsetSec);
+          try {
+            el.currentTime = Math.max(0, ev.activeAudio.offsetSec);
+          } catch {}
           el.play().catch(() => {});
-        } else if (Math.abs(el.currentTime - ev.activeAudio.offsetSec) > 0.35) {
-          el.currentTime = Math.max(0, ev.activeAudio.offsetSec);
+        } else if (el.readyState >= 1 && Math.abs(el.currentTime - ev.activeAudio.offsetSec) > 0.45) {
+          try {
+            el.currentTime = Math.max(0, ev.activeAudio.offsetSec);
+          } catch {}
         }
       }
     },
-    [timeline, resolveAudioUrl, stopAudio]
+    [timeline, resolveAudioUrl, getAudioEl]
   );
 
   useEffect(() => {
@@ -162,23 +208,40 @@ export function usePlayerEngine({
 
   const togglePlay = useCallback(() => {
     if (!timeline) return;
-    if (!isPlaying && timeRef.current >= timeline.totalSec - 0.15) {
+    const willPlay = !isPlaying;
+    if (willPlay && timeRef.current >= timeline.totalSec - 0.15) {
       timeRef.current = 0;
       setCurrentTime(0);
       firedSfxRef.current.clear();
     }
-    setIsPlaying((p) => !p);
-  }, [isPlaying, timeline]);
+    if (willPlay) {
+      unlockAudio();
+    }
+    setIsPlaying(willPlay);
+  }, [isPlaying, timeline, unlockAudio]);
 
   const jumpToScene = useCallback(
     (sceneIndex: number, autoplay = false) => {
       if (!timeline || !timeline.scenes[sceneIndex]) return;
       const sc = timeline.scenes[sceneIndex];
       const offset = autoplay ? 0.02 : Math.min(1.45, sc.durationSec * 0.28);
-      seek(sc.startSec + offset);
-      if (autoplay) setIsPlaying(true);
+      const targetT = sc.startSec + offset;
+      timeRef.current = targetT;
+      setCurrentTime(targetT);
+      activeBeatAudioRef.current = null;
+      const nextFired = new Set<string>();
+      for (const cue of timeline.sfxEvents) {
+        if (cue.t < targetT - 0.05) nextFired.add(cue.id);
+      }
+      firedSfxRef.current = nextFired;
+      if (autoplay) {
+        unlockAudio();
+        setIsPlaying(true);
+      } else {
+        syncAudioAt(targetT, isPlaying, speed, muted);
+      }
     },
-    [timeline, seek]
+    [timeline, isPlaying, speed, muted, syncAudioAt, unlockAudio]
   );
 
   useEffect(() => {

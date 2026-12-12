@@ -20,6 +20,10 @@ class SfxSynth {
     return this.ctx;
   }
 
+  unlock(): void {
+    this.ensureContext();
+  }
+
   play(kind: SfxKind, gainLevel = 0.22): void {
     const ctx = this.ensureContext();
     if (!ctx) return;

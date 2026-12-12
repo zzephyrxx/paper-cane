@@ -47,7 +47,7 @@ export const MorphPlayPauseIcon: React.FC<{ playing: boolean; className?: string
 };
 
 /**
- * Smooth SVG morphing Sound <-> Muted icon
+ * Crisp Sound (Volume2) <-> Muted (VolumeX) speaker icon
  */
 export const MorphSoundIcon: React.FC<{ muted: boolean; className?: string }> = ({
   muted,
@@ -63,45 +63,18 @@ export const MorphSoundIcon: React.FC<{ muted: boolean; className?: string }> = 
     strokeLinejoin="round"
     aria-hidden="true"
   >
-    <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-    <path
-      d="M15.5 8.5a5 5 0 0 1 0 7"
-      style={{
-        opacity: muted ? 0 : 1,
-        transform: muted ? "scale(0.6)" : "scale(1)",
-        transformOrigin: "15.5px 12px",
-        transition: "transform 180ms ease, opacity 150ms ease",
-      }}
-    />
-    <path
-      d="M18.8 5.8a9 9 0 0 1 0 12.4"
-      style={{
-        opacity: muted ? 0 : 1,
-        transform: muted ? "scale(0.6)" : "scale(1)",
-        transformOrigin: "18.8px 12px",
-        transition: "transform 220ms ease, opacity 150ms ease",
-      }}
-    />
-    <line
-      x1="15.5"
-      y1="9"
-      x2="21.5"
-      y2="15"
-      style={{
-        opacity: muted ? 1 : 0,
-        transition: "opacity 160ms ease",
-      }}
-    />
-    <line
-      x1="21.5"
-      y1="9"
-      x2="15.5"
-      y2="15"
-      style={{
-        opacity: muted ? 1 : 0,
-        transition: "opacity 160ms ease",
-      }}
-    />
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fillOpacity="0.14" />
+    {muted ? (
+      <>
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </>
+    ) : (
+      <>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </>
+    )}
   </svg>
 );
 

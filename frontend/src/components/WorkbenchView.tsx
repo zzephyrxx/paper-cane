@@ -1004,8 +1004,13 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               <button
                 type="button"
                 onClick={() => player.setMuted(!player.muted)}
-                className="btn-tactile w-9 h-9 rounded-xl border border-[#E6E6E1] hover:bg-[#F7F7F5] text-[#575752] flex items-center justify-center shrink-0"
-                title="静音切换 (M)"
+                className={`btn-tactile w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
+                  player.muted
+                    ? "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100"
+                    : "border-[#1F4BF4]/30 bg-[#EEF2FF] text-[#1F4BF4] hover:bg-[#E0E7FF]"
+                }`}
+                title={player.muted ? "已静音，点击开启声音 (M)" : "声音已开启，点击静音 (M)"}
+                aria-label={player.muted ? "开启声音" : "静音"}
               >
                 <MorphSoundIcon muted={player.muted} className="w-4 h-4" />
               </button>
