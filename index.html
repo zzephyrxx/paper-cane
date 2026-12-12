@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>paper-cane · Interactive CS Paper Animation Studio</title>
-  <meta name="description" content="Turn computer science research papers into 3Blue1Brown-grade interactive animated explainers and 1080p videos — local web workbench with bespoke Canvas/D3/GSAP/KaTeX visualizations.">
+  <title>paper-cane · Interactive Paper Animation &amp; Video Studio</title>
+  <meta name="description" content="Turn research papers into interactive animated explainers and 1080p videos — a local workbench with code-driven Canvas/D3/GSAP/KaTeX visualizations, figure pan & zoom, and bilingual narration.">
   <meta name="generator" content="paper-cane · https://github.com/zzephyrxx/paper-cane">
-  <meta property="og:title" content="paper-cane · Interactive CS Paper Animation Studio">
+  <meta property="og:title" content="paper-cane · Interactive Paper Animation &amp; Video Studio">
   <meta property="og:description" content="Upload a PDF or arXiv link to generate bespoke animated paper explainers with Canvas 2D, D3, GSAP, KaTeX, Pan & Zoom figures, TTS narration, and 1080p MP4 export.">
   <meta property="og:image" content="docs/media/scene-qk-geo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -414,9 +414,9 @@
 
   <main class="container">
     <section class="hero">
-      <h1 data-i18n="heroTitle">把计算机论文做成 3Blue1Brown 级交互动效视频</h1>
+      <h1 data-i18n="heroTitle">把学术论文变成动态交互解读与演示视频</h1>
       <p class="lead" data-i18n="heroLead">
-        在本地开源工作台上传 PDF 或粘贴 arXiv 链接。paper-cane 自动抽取原图、用 Canvas/D3/GSAP/KaTeX 编写定制化纯时间函数动画、合成中英旁白配音与音效，一键导出独立交互 HTML 或 1080p MP4 视频。
+        在本地开源工作台上传 PDF 或粘贴 arXiv 链接。paper-cane 自动抽取原图、用 Canvas/D3/GSAP/KaTeX 编写代码驱动的动态可视化与公式拆解、同步中英旁白配音与音效，一键导出离线交互 HTML 或 1080p MP4 视频。
       </p>
       <div class="cta-row">
         <a class="btn primary" href="#demo" id="cta-watch-video" data-i18n="ctaVideo">▶ 观看有声示例视频</a>
@@ -488,7 +488,7 @@
     <section id="features" class="block">
       <div class="sec-head">
         <div>
-          <h2 data-i18n="featHeading">专为计算机论文打造，告别呆板 PPT 模板</h2>
+          <h2 data-i18n="featHeading">专为论文深度解读打造，告别呆板 PPT 模板</h2>
           <p data-i18n="featSub">目前处于 Alpha 积极开发期 —— 所有画面严格遵循确定性纯时间函数 f(t) 渲染。</p>
         </div>
       </div>
@@ -539,7 +539,7 @@
           </figcaption>
         </figure>
         <figure class="shot-card" style="margin:0">
-          <img src="docs/media/scene-katex.png" alt="3Blue1Brown open-canvas KaTeX equation walkthrough">
+          <img src="docs/media/scene-katex.png" alt="Open-canvas KaTeX equation walkthrough">
           <figcaption class="shot-meta">
             <h3 data-i18n="shot3Title">无边框 KaTeX 数学推导舞台</h3>
             <p data-i18n="shot3Desc">出版级 LaTeX 排版与节拍同步直觉拆解，重点变量逐句高亮。</p>
@@ -585,12 +585,12 @@ cd paper-cane
   <script>
     const I18N = {
       zh: {
-        pageTitle: "paper-cane · 计算机论文交互动效视频工作台",
+        pageTitle: "paper-cane · 学术论文交互动效与视频工作台",
         navDemo: "示例演示",
         navFeatures: "核心能力",
         navQuickstart: "快速启动",
-        heroTitle: "把计算机论文做成 3Blue1Brown 级交互动效视频",
-        heroLead: "在本地开源工作台上传 PDF 或粘贴 arXiv 链接。paper-cane 自动抽取原图、用 Canvas/D3/GSAP/KaTeX 编写定制化纯时间函数动画、合成中英旁白配音与音效，一键导出独立交互 HTML 或 1080p MP4 视频。",
+        heroTitle: "把学术论文变成动态交互解读与演示视频",
+        heroLead: "在本地开源工作台上传 PDF 或粘贴 arXiv 链接。paper-cane 自动抽取原图、用 Canvas/D3/GSAP/KaTeX 编写代码驱动的动态可视化与公式拆解、同步中英旁白配音与音效，一键导出离线交互 HTML 或 1080p MP4 视频。",
         ctaVideo: "▶ 观看有声示例视频",
         ctaHtml: "✨ 全屏交互式演示",
         ctaLocal: "本地运行 (./start.sh)",
@@ -601,7 +601,7 @@ cd paper-cane
         openFullscreen: "全屏交互版 ↗",
         demoPaperTitle: "示例论文：Attention Is All You Need (NeurIPS 2017) · 全部由 paper-cane 引擎导出",
         demoHint: "交互模式支持 4 套无边框主题实时切换 · 按 O 总览 · L 激光笔 · D 批注 · M 静音",
-        featHeading: "专为计算机论文打造，告别呆板 PPT 模板",
+        featHeading: "专为论文深度解读打造，告别呆板 PPT 模板",
         featSub: "目前处于 Alpha 积极开发期 —— 所有画面严格遵循确定性纯时间函数 f(t) 渲染。",
         tagCode: "CODE-FIRST 引擎",
         feat1Title: "按论文定制科学动效",
@@ -631,12 +631,12 @@ cd paper-cane
         footerLicense: "MIT 开源协议 · 最初衍生自 VividPaper（详见 LICENSE 与 NOTICE）。当前处于 Alpha 积极开发期。"
       },
       en: {
-        pageTitle: "paper-cane · Interactive CS Paper Animation Studio",
+        pageTitle: "paper-cane · Interactive Paper Animation & Video Studio",
         navDemo: "Demo",
         navFeatures: "Features",
         navQuickstart: "Quick Start",
-        heroTitle: "Turn CS research papers into 3Blue1Brown-grade animated explainers",
-        heroLead: "Upload a local PDF or paste an arXiv link in a local editorial workbench. paper-cane extracts figures, writes bespoke pure-time Canvas/D3/GSAP/KaTeX scientific visualizations, syncs bilingual TTS narration & SFX, and exports standalone HTML or 1080p MP4.",
+        heroTitle: "Turn research papers into interactive animated explainers & videos",
+        heroLead: "Upload a local PDF or paste an arXiv link in a local editorial workbench. paper-cane extracts figures, generates code-driven Canvas/D3/GSAP/KaTeX visual animations and equation walkthroughs, syncs bilingual TTS narration & SFX, and exports standalone HTML or 1080p MP4.",
         ctaVideo: "▶ Watch Demo Video (Audio)",
         ctaHtml: "✨ Fullscreen Interactive Demo",
         ctaLocal: "Run Locally (./start.sh)",
@@ -647,7 +647,7 @@ cd paper-cane
         openFullscreen: "Fullscreen HTML ↗",
         demoPaperTitle: "Sample Paper: Attention Is All You Need (NeurIPS 2017) · Exported directly by paper-cane",
         demoHint: "Interactive mode: 4 borderless themes · O overview · L laser · D draw · M mute",
-        featHeading: "Built for Computer Science Papers, Not Generic Slide Decks",
+        featHeading: "Built for Deep Paper Walkthroughs, Not Rigid Slide Templates",
         featSub: "Active development alpha — designed around deterministic pure-function-of-time visuals f(t).",
         tagCode: "CODE-FIRST ENGINE",
         feat1Title: "Bespoke Scientific Animations",

@@ -9,9 +9,9 @@ Note: paper-cane is currently in **active alpha development (`0.2.x-alpha`)**; s
 
 ### Added
 - **Local Web Studio (`frontend/` + `backend/`)**: Complete rebuild from static script-only generation into a local React 19 + FastAPI animation workbench launched via `./start.sh` (default port `18765`, auto-increment if occupied).
-- **Code-First CS Animation Engine (`custom-code` + `csKit`)**:
+- **Code-First Animation Engine (`custom-code` + `csKit`)**:
   - Unrestricted, pure-time `f(t)` scene authoring powered by **GSAP**, **D3**, **KaTeX**, **Rough.js**, and **Canvas 2D** inside `CustomCodeScene`.
-  - Built-in CS visualization primitives: `mechanism-duel`, `attention-matrix`, `tensor-pipeline`, `equation-walkthrough` (native KaTeX), `metric-chart`, `architecture-flow`, `step-timeline`, and full-bleed zero-clip `figure-spotlight` with precision pan/zoom camera masks.
+  - Built-in visual primitives: `mechanism-duel`, `attention-matrix`, `tensor-pipeline`, `equation-walkthrough` (native KaTeX), `metric-chart`, `architecture-flow`, `step-timeline`, and full-bleed zero-clip `figure-spotlight` with precision pan/zoom camera masks.
   - 4 borderless open-canvas themes: `cinema-obsidian`, `distill-paper`, `quantum-indigo`, `minimal-monograph`.
 - **Flexible AI Director (API + Local CLI)**:
   - Supports OpenAI-compatible APIs as well as local CLI agents (`agy` / Antigravity CLI, `claude`, `codex`) with live model discovery (`GET /api/cli/models`) and opt-in agent workspace access.

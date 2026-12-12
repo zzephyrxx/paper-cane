@@ -2,7 +2,7 @@
 
 # paper-cane
 
-**Turn computer science research papers into 3Blue1Brown-grade interactive animated explainers & 1080p videos.**
+**Turn research papers into interactive animated explainers & 1080p videos.**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-zzephyrxx.github.io%2Fpaper--cane-1F4BF4?style=flat-square)](https://zzephyrxx.github.io/paper-cane/)
 [![Status](https://img.shields.io/badge/Status-Active_Development_(Alpha)-F59E0B?style=flat-square)](#roadmap)
@@ -20,14 +20,14 @@
 
 ## Why paper-cane?
 
-Reading dense CS papers shouldn't mean skimming flat walls of text or generic bullet-point slides. **paper-cane** is a local editorial workbench that lets you **drop a PDF or paste an arXiv link** and generate a rich, pure-function-of-time animated explainer tailored to that specific paper:
+Reading dense research papers shouldn't mean skimming flat walls of text or generic bullet-point slides. **paper-cane** is a local editorial workbench that lets you **drop a PDF or paste an arXiv link** and generate a rich, pure-function-of-time animated explainer tailored to that specific paper:
 
-- **Code-First CS Visualization Engine (No Cookie-Cutter Slide Templates)**: Instead of forcing every paper into static bullet cards, AI directors author bespoke per-paper `custom-code` scientific scenes powered by bundled **GSAP 3**, **D3 v7**, **KaTeX**, **Rough.js**, and a HiDPI **Canvas 2D CS SDK** (vector fields, deterministic particle flows, waveforms, 3D isometric tensors, heatmaps, and geometric projections).
+- **Code-First Visual Animation Engine (No Cookie-Cutter Slide Templates)**: Instead of forcing every paper into static bullet cards, AI directors author bespoke per-paper `custom-code` scenes powered by bundled **GSAP 3**, **D3 v7**, **KaTeX**, **Rough.js**, and a HiDPI **Canvas 2D visual SDK** (vector fields, deterministic particle flows, waveforms, 3D isometric tensors, heatmaps, charts, and geometric diagrams).
 - **Zero-Clip Paper Figure Theater & Visual Focus Editor**: Auto-extracts high-DPI figures from your PDF (plus an interactive PDF page box-cropper up to 500 DPI), glides smoothly across sub-regions with mathematically centered Pan & Zoom + SVG cutout spotlight masks, and lets you drag focus boxes right in the sidebar.
 - **Dual-Mode AI Director with Real CLI Model Discovery**:
   - **Local Coding Agent CLIs** (no extra API key needed): Supports **Antigravity CLI (`agy`)** with live model list discovery (`agy models`), **Claude Code (`claude`)**, and **OpenAI Codex (`codex`)**, with optional workspace read access (`--add-dir`) so the agent inspects full paper text, tables, and cropped figures directly.
   - **Direct LLM APIs**: OpenAI, Anthropic, Google Gemini, or any OpenAI-compatible endpoint (DeepSeek, local Ollama, proxies).
-- **Adjustable Length & Vivid Narration Personas**: Choose between **Concise (~1.5m)**, **Standard Deep-Dive (~3.5m)**, and **Masterclass (~6m)** depths, paired with **3Blue1Brown Intuitive**, **Popular Science**, or **Top-Venue Oral** personas.
+- **Adjustable Length & Vivid Narration Personas**: Choose between **Concise (~1.5m)**, **Standard Deep-Dive (~3.5m)**, and **Masterclass (~6m)** depths, paired with **Intuitive Visual Walkthrough**, **Popular Science**, or **Conference Oral** narration styles.
 - **Bilingual TTS + Subtle Procedural SFX**: Built-in free **Edge TTS** (Chinese & English neural voices) and OpenAI-compatible TTS with incremental hash caching and exact duration sync, plus deterministic procedural UI motion SFX (toggleable).
 - **Offline HTML & Fast 1080p MP4 Export**: Every frame is a pure function of time `t`. Export a self-contained single-file HTML (with `O` overview grid, `L` laser pointer, and `D` draw annotations) or a 1080p H.264 MP4 rendered via lossless Chrome CDP (`optimizeForSpeed`) + FFmpeg audio muxing.
 
